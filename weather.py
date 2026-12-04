@@ -1,9 +1,13 @@
-lead_status = ['Open', 'Open', 'Closed', 'Lost', 'New']
+lead_status = ['Open', 'Lost', 'Open', 'Lost', 'New']
 
 for status in lead_status:
-    print('Checking a lead:', status)
-    if status == 'Closed':
-        print('Found a closed deal! Stopping here.')
-        break
+    if status == 'Lost':
+        print('Skipping a lost lead')
+        continue
+    elif status == 'New':
+        print('Assign to team to call ASAP')  
+        continue
+    print('Sending follow-up to:', status)
+
     
 
