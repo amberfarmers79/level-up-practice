@@ -1,17 +1,23 @@
-   #onboarding review - touch points due
-weekly_spend  = input('How much did they spend this week on leads ')
-
+#bonus pay kicker tiers
+def kicker(exceeded_quota):
+    if exceeded_quota >= 1.0:
+        return '$15000'
+    elif exceeded_quota >= .75:
+        return '$10000'
+    elif exceeded_quota >= .50:
+        return '$5000'
+    elif exceeded_quota >= .25:
+        return '$2500'
+    elif exceeded_quota >= .10:
+        return '$500'
+    else:
+        return 'Not Eligible for Kicker, work harder next time'
+#run through scenarios
 try:
-    weekly_spend = float(weekly_spend)  
-except:
-    print ('Error, please enter their weekly spend no $')
-    quit ()
-
-if weekly_spend >= 1000:
-    print ('Email, call, offer 1:1')
-elif weekly_spend >= 500:
-    print ('Email, call')
-elif weekly_spend >= 100:
-    print ('Email')
-else:
-    print ('No action due')
+    exceeded_quota = float(input('Enter percentage exceeded quota: '))
+except: 
+    print('Invalid Entry')
+    quit()
+#display if eligible for kicker and how much
+print(kicker(exceeded_quota))
+    
